@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PowerFit Club · Salle de sport</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- RESET & VARIABLES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #0d1b2a;
+            --primary-dark: #0a1420;
+            --primary-light: #1b3a5c;
+            --accent: #e63946;
+            --accent-dark: #c1121f;
+            --accent-light: #f25c68;
+            --light-bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-dark: #0d1b2a;
+            --text-muted: #4a5a6a;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --radius: 28px;
+            --gradient-hero: linear-gradient(135deg, #0a1420, #0d1b2a, #1b3a5c);
+            --gradient-header: linear-gradient(145deg, #0a1420, #0d1b2a);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- HEADER / NAV ----- */
+        header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            border-radius: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e8e0f5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+            border-bottom-color: var(--accent);
+        }
+
+        .btn-inscrire {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            color: white !important;
+            border-bottom: none !important;
+            font-weight: 700;
+            transition: 0.2s;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-inscrire:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(230, 57, 70, 0.5);
+            color: white !important;
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            background: var(--gradient-hero);
+            color: white;
+            padding: 4rem 0 5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 0 0 40px 40px;
+            box-shadow: inset 0 -8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 350px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .hero-stats .number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .hero-stats .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .hero-img {
+            flex: 1 1 280px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ----- SECTION TITLES ----- */
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: -0.2rem auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        /* ----- CARROUSEL ----- */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 2rem auto 3rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            background: var(--primary-dark);
+        }
+
+        .carousel-slider {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 420px;
+            display: block;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .carousel-slide .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 2rem 1.5rem;
+            background: linear-gradient(transparent, rgba(10, 20, 32, 0.85));
+            color: white;
+            text-align: center;
+        }
+
+        .carousel-slide .slide-overlay h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-slide .slide-overlay p {
+            font-size: 1rem;
+            opacity: 0.9;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.2rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            border-radius: 60px;
+            transition: 0.3s;
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(230, 57, 70, 0.4);
+            border-color: var(--accent);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .carousel-btn.prev {
+            left: 16px;
+        }
+        .carousel-btn.next {
+            right: 16px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+            padding: 0;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent);
+            width: 28px;
+            box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+        }
+
+        /* ----- CARD GRID AVEC IMAGES ----- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: 0.3s ease;
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 1.5rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .card-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+        }
+
+        /* ----- GALERIE ----- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s ease;
+            cursor: pointer;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(10, 20, 32, 0.85));
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* ----- ÉVÉNEMENTS ----- */
+        .events-panel {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem 2.5rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0 3rem;
+            border: 2px solid #e8edf2;
+        }
+
+        .events-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .events-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2.5rem;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .event-date {
+            font-weight: 700;
+            color: white;
+            background: var(--primary);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .event-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .event-badge {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        /* ----- TARIFS ----- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 2px solid #e8edf2;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card .pricing-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pricing-card .pricing-body {
+            padding: 1.5rem 1.5rem 2rem;
+        }
+
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .pricing-card .price span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+            padding-left: 0.5rem;
+        }
+
+        .pricing-card li {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #ecf0f3;
+        }
+
+        .pricing-card li i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 0.6rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            transition: 0.2s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-outline.primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-outline.primary:hover {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+        }
+
+        /* ----- ÉQUIPE AVEC IMAGES ----- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid #e8edf2;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-card .team-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .team-card .team-body {
+            padding: 1rem 1rem 1.5rem;
+        }
+
+        .team-card h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .team-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ----- CONTACT ----- */
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 2rem 0 4rem;
+            border: 2px solid #e8edf2;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .form-grid input,
+        .form-grid textarea,
+        .form-grid select {
+            flex: 1 1 200px;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #dce4ec;
+            border-radius: 60px;
+            font-size: 1rem;
+            background: var(--light-bg);
+            transition: 0.2s;
+            color: var(--text-dark);
+        }
+
+        .form-grid input:focus,
+        .form-grid textarea:focus,
+        .form-grid select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.15);
+            background: white;
+        }
+
+        .form-grid textarea {
+            flex: 1 1 100%;
+            border-radius: 24px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-grid select {
+            flex: 1 1 150px;
+            appearance: auto;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border: none;
+            color: white;
+            padding: 0.9rem 3rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.35);
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(230, 57, 70, 0.5);
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            background: var(--gradient-header);
+            color: #a0b0c0;
+            padding: 2.5rem 0 1.5rem;
+            border-radius: 40px 40px 0 0;
+            margin-top: 2rem;
+        }
+
+        .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-flex .col {
+            min-width: 150px;
+        }
+
+        .footer-flex h4 {
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-flex i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1a2a3a;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #7a8a9a;
+        }
+
+        /* ----- TOAST ----- */
+        .toast {
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            opacity: 0;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            font-weight: 600;
+            pointer-events: none;
+            border: 2px solid var(--accent);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 700px) {
+            .header-flex {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .events-flex {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .event-badge {
+                text-align: center;
+            }
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .carousel-slide {
+                height: 280px;
+            }
+            .carousel-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 1.2rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-item {
+                height: 150px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .events-list {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .carousel-slide {
+                height: 200px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item {
+                height: 180px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200&h=200&fit=crop&crop=center" alt="Logo PowerFit">
+                <span>Power</span>Fit
+            </div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#horaires">Horaires</a>
+                <a href="#tarifs">Tarifs</a>
+                <a href="#equipe">Coachs</a>
+                <a href="#contact">Contact</a>
+                <a href="#" class="btn-inscrire"><i class="fas fa-user-plus"></i> Adhérer</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>L'énergie du <span>muscle</span></h1>
+                <p>Rejoignez la communauté PowerFit et atteignez vos objectifs avec des coachs passionnés et un équipement de pointe.</p>
+                <div class="hero-stats">
+                    <div><div class="number">1200+</div><div class="label">membres</div></div>
+                    <div><div class="number">40+</div><div class="label">coachs</div></div>
+                    <div><div class="number">24/7</div><div class="label">accès</div></div>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop" alt="Salle de sport PowerFit">
+            </div>
+        </div>
+    </section>
+
+    <!-- CARROUSEL -->
+    <div class="container">
+        <h2 class="section-title">Nos <span>équipements</span></h2>
+        <p class="section-sub">Des machines dernier cri et des espaces dédiés pour tous vos entraînements.</p>
+        <div class="carousel-container">
+            <div class="carousel-slider" id="carouselSlider"></div>
+            <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </div>
+
+    <!-- GALERIE -->
+    <div class="container" id="services">
+        <h2 class="section-title">Nos <span>espaces</span></h2>
+        <p class="section-sub">Découvrez nos différentes zones d'entraînement et espaces de bien-être.</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="container">
+        <h2 class="section-title">Nos <span>services</span></h2>
+        <p class="section-sub">Des prestations complètes pour vous accompagner dans votre progression.</p>
+        <div class="card-grid" id="cardGrid"></div>
+    </div>
+
+    <!-- HORAIRES -->
+    <div class="container" id="horaires">
+        <h2 class="section-title">Nos <span>horaires</span></h2>
+        <p class="section-sub">Ouverts 7 jours sur 7 pour vous permettre de vous entraîner quand vous voulez.</p>
+        <div class="events-panel">
+            <div class="events-flex">
+                <div class="events-list" id="hoursList"></div>
+                <div class="event-badge" id="statusBadge"><i class="fas fa-circle" style="margin-right: 8px;"></i> Ouvert</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TARIFS -->
+    <div class="container" id="tarifs">
+        <h2 class="section-title">Nos <span>abonnements</span></h2>
+        <p class="section-sub">Choisissez la formule qui vous correspond.</p>
+        <div class="pricing-grid" id="pricingGrid"></div>
+    </div>
+
+    <!-- ÉQUIPE -->
+    <div class="container" id="equipe">
+        <h2 class="section-title">Nos <span>coachs</span></h2>
+        <p class="section-sub">Des professionnels passionnés pour vous guider vers vos objectifs.</p>
+        <div class="team-grid" id="teamGrid"></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="container" id="contact">
+        <h2 class="section-title"><span>Contactez</span>-nous</h2>
+        <p class="section-sub">Une question ? Écrivez-nous, nous vous répondrons rapidement.</p>
+        <div class="contact-form">
+            <form id="contactForm" class="form-grid">
+                <input type="text" id="nom" placeholder="Votre nom" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="tel" id="telephone" placeholder="Téléphone">
+                <select id="sujetSelect">
+                    <option value="">Sujet...</option>
+                    <option value="inscription">Demande d'inscription</option>
+                    <option value="info">Renseignements</option>
+                    <option value="rdv">Prendre rendez-vous</option>
+                    <option value="autre">Autre</option>
+                </select>
+                <textarea id="message" placeholder="Votre message..." required></textarea>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Envoyer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-flex">
+                <div class="col">
+                    <h4><i class="fas fa-dumbbell"></i> PowerFit</h4>
+                    <p>122 Avenue des Champions<br>75001 Paris</p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@powerfit.fr</p>
+                </div>
+                <div class="col">
+                    <h4>Horaires</h4>
+                    <p>Lun-Ven : 6h - 23h</p>
+                    <p>Sam-Dim : 8h - 21h</p>
+                </div>
+                <div class="col">
+                    <h4>Suivez-nous</h4>
+                    <p><i class="fab fa-instagram"></i> @powerfit_club</p>
+                    <p><i class="fab fa-facebook"></i> PowerFit Paris</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 PowerFit Club · Tous droits réservés
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toastMessage" class="toast">✅ Message envoyé !</div>
+
+    <script>
+        (function() {
+            // ---------- BANQUE D'IMAGES (Unsplash) ----------
+            const imageBank = [
+                'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&h=450&fit=crop',
+                'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800&h=450&fit=crop'
+            ];
+
+            // ---------- 1. CARROUSEL ----------
+            const carouselData = [
+                { title: 'Espace musculation', desc: 'Machines dernier cri et poids libres' },
+                { title: 'Zone cardio', desc: 'Tapis, vélos, rameurs et elliptiques' },
+                { title: 'Cours collectifs', desc: 'Yoga, HIIT, Zumba, Pilates' },
+                { title: 'Espace bien-être', desc: 'Sauna, hammam et relaxation' },
+                { title: 'CrossFit', desc: 'Box, cordes, pneus et parcours' },
+                { title: 'Studio de danse', desc: 'Grande salle avec miroirs et barres' }
+            ];
+
+            const slider = document.getElementById('carouselSlider');
+            const dotsContainer = document.getElementById('carouselDots');
+            let currentIndex = 0;
+            let intervalId = null;
+            const totalSlides = carouselData.length;
+
+            function createCarouselSlides() {
+                slider.innerHTML = '';
+                carouselData.forEach((item, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'carousel-slide';
+                    div.style.backgroundImage = `url('${imageBank[i % imageBank.length]}')`;
+                    div.innerHTML = `
+                        <div class="slide-overlay">
+                            <h3>${item.title}</h3>
+                            <p>${item.desc}</p>
+                        </div>
+                    `;
+                    slider.appendChild(div);
+                });
+            }
+            createCarouselSlides();
+
+            function createDots() {
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                    dot.dataset.index = i;
+                    dot.addEventListener('click', function() {
+                        goToSlide(parseInt(this.dataset.index));
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+            }
